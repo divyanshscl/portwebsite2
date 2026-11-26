@@ -10,6 +10,22 @@
 <link rel="stylesheet" href="style.css">
 <script>/* Apply the saved theme (or dark, the default) before first paint, so the page never flashes the wrong theme. */try{document.documentElement.setAttribute('data-theme',localStorage.getItem('db-theme-v8')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.timeline::before{transform:scaleY(1)!important}.timeline-dot{transform:scale(1)!important}</style></noscript>
+
+<style>
+/* BotPress chat — added 2026-11-27. Only index.html changed; style.css / script.js untouched. */
+.bp-chat-btn{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:9px;padding:13px 18px;border:0;border-radius:999px;background:#262524;color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(40,38,36,.35)}
+.bp-chat-btn:hover{background:#57534e}
+.bp-chat-btn .bp-dot{width:9px;height:9px;border-radius:50%;background:#30d158;flex:none}
+.to-top{bottom:90px!important}
+.bp-chat-panel{position:fixed;right:22px;bottom:92px;z-index:71;width:min(380px,calc(100vw - 32px));height:min(600px,calc(100vh - 130px));display:none;flex-direction:column;overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 24px 60px rgba(40,38,36,.4)}
+.bp-chat-panel.open{display:flex}
+.bp-chat-head{display:flex;align-items:center;gap:10px;padding:13px 14px;background:#262524;color:#fff}
+.bp-chat-head strong{font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;flex:1}
+.bp-chat-head a{color:#d6d0c6;font:600 13px system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.bp-chat-head button{border:0;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
+.bp-chat-panel iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
+@media (max-width:480px){.bp-chat-btn{padding:12px 15px}.bp-chat-panel{right:16px;bottom:88px}}
+</style>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -496,6 +512,28 @@
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- BotPress webchat — Divyansh's Portfolio Assistant -->
+<button class="bp-chat-btn" id="bpChatBtn" type="button" aria-expanded="false" aria-controls="bpChatPanel"><span class="bp-dot" aria-hidden="true"></span>Ask Divyansh&rsquo;s bot</button>
+<div class="bp-chat-panel" id="bpChatPanel" role="dialog" aria-label="Chat with Divyansh's Portfolio Assistant">
+  <div class="bp-chat-head"><strong>Divyansh&rsquo;s Portfolio Assistant</strong><a href="https://cdn.botpress.cloud/webchat/v5.0/shareable.html?configUrl=https://files.bpcontent.cloud/2026/10/13/01/20261013014608-HQM0YXI4.json" target="_blank" rel="noopener">Open full chat &nearr;</a><button id="bpChatClose" type="button" aria-label="Close chat">&times;</button></div>
+  <iframe id="bpChatFrame" title="Divyansh's Portfolio Assistant chat" loading="lazy" allow="microphone; clipboard-write"></iframe>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('bpChatBtn'),panel=document.getElementById('bpChatPanel'),frame=document.getElementById('bpChatFrame'),closeBtn=document.getElementById('bpChatClose'),url="https://cdn.botpress.cloud/webchat/v5.0/shareable.html?configUrl=https://files.bpcontent.cloud/2026/10/13/01/20261013014608-HQM0YXI4.json";
+  function toggle(open){
+    var willOpen=open!==undefined?open:!panel.classList.contains('open');
+    panel.classList.toggle('open',willOpen);btn.setAttribute('aria-expanded',String(willOpen));
+    if(willOpen&&!frame.src)frame.src=url;
+    if(willOpen)closeBtn.focus();
+  }
+  btn.addEventListener('click',function(){toggle();});
+  closeBtn.addEventListener('click',function(){toggle(false);btn.focus();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false);});
+})();
+</script>
 
 <script src="script.js"></script>
 </body>
